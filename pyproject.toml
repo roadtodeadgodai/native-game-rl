@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "native-game-rl"
+version = "0.1.0"
+description = "Connect Python RL and lookahead search directly to unmodified 32-bit Windows games via PE injection, Win32 shared memory, headless stubs, and sub-millisecond CoW memory snapshots."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = [
+    "reinforcement-learning",
+    "windows",
+    "shared-memory",
+    "copy-on-write",
+    "game-ai",
+    "lookahead-search",
+    "pe-injection",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pefile>=2023.2.7",
+    "capstone>=5.0",
+    "setuptools>=68.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+gym = [
+    "gymnasium>=0.29",
+]
+
+[project.urls]
+Homepage = "https://github.com/roadtodeadgodai/native-game-rl"
+Repository = "https://github.com/roadtodeadgodai/native-game-rl"
+Issues = "https://github.com/roadtodeadgodai/native-game-rl/issues"
+
+[project.scripts]
+ngrl-discover = "native_game_rl.discovery:cli_main"
+
+[tool.setuptools.packages.find]
+include = ["native_game_rl*"]
+
+[tool.setuptools.package-data]
+native_game_rl = ["c_headers/*.h"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
